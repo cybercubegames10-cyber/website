@@ -36,7 +36,7 @@ export function MentorshipSection({
   }, [selectedDiscipline]);
 
   return (
-    <section id="mentorship" className="bg-[#053B24] text-white py-16 lg:py-20">
+    <section id="mentorship" className="scroll-mt-20 bg-[#053B24] text-white py-16 lg:py-20">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Header & Role Toggle */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-white/15">

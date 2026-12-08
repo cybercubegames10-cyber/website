@@ -29,7 +29,7 @@ export function SkillsSection({onEnrollSkill}: SkillsSectionProps) {
   }, [selectedCategory]);
 
   return (
-    <section id="skills" className="bg-white border-b border-[#D8E6DE] py-16 lg:py-20">
+    <section id="skills" className="scroll-mt-20 bg-white border-b border-[#D8E6DE] py-16 lg:py-20">
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>

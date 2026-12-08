@@ -177,7 +177,7 @@ export function ApplicationSection({preset}: ApplicationSectionProps) {
   };
 
   return (
-    <section id="apply" className="bg-white py-16 lg:py-20">
+    <section id="apply" className="scroll-mt-20 bg-white py-16 lg:py-20">
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Context & Saved Submissions Toggle */}

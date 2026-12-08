@@ -1,4 +1,4 @@
-import {useMemo, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import {ArrowRight, Search, X} from 'lucide-react';
 import {
   VOLUNTEER_PROGRAMS,
@@ -50,8 +50,19 @@ export function VolunteeringSection({onApplyForProgram}: VolunteeringSectionProp
     setSearchQuery('');
   };
 
+  useEffect(() => {
+    if (!activeProgram) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveProgram(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeProgram]);
+
   return (
-    <section id="volunteering" className="bg-white border-b border-[#D8E6DE] py-16 lg:py-20">
+    <section id="volunteering" className="scroll-mt-20 bg-white border-b border-[#D8E6DE] py-16 lg:py-20">
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>

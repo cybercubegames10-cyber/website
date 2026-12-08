@@ -2,7 +2,7 @@ import {IMPACT_STORIES, REGIONAL_CHAPTERS} from '../data/programs';
 
 export function ImpactSection() {
   return (
-    <section id="impact" className="bg-[#F7FAF8] border-b border-[#D8E6DE] py-16 lg:py-20">
+    <section id="impact" className="scroll-mt-20 bg-[#F7FAF8] border-b border-[#D8E6DE] py-16 lg:py-20">
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="max-w-2xl mb-12">
           <p className="text-xs font-semibold tracking-wide text-[#006B3F] mb-3">

@@ -2,7 +2,7 @@ import {MISSION_PILLARS} from '../data/programs';
 
 export function MissionSection() {
   return (
-    <section id="mission" className="bg-[#F7FAF8] border-b border-[#D8E6DE] py-16 lg:py-20">
+    <section id="mission" className="scroll-mt-20 bg-[#F7FAF8] border-b border-[#D8E6DE] py-16 lg:py-20">
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12">
           <div className="lg:col-span-7">
