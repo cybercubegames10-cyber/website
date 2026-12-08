@@ -45,7 +45,9 @@ export function ApplicationSection({preset}: ApplicationSectionProps) {
   const [savedApplications, setSavedApplications] = useState<ApplicationSubmission[]>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? (JSON.parse(raw) as ApplicationSubmission[]) : [];
+      if (!raw) return [];
+      const parsed: unknown = JSON.parse(raw);
+      return Array.isArray(parsed) ? (parsed as ApplicationSubmission[]) : [];
     } catch {
       return [];
     }
@@ -241,7 +243,7 @@ export function ApplicationSection({preset}: ApplicationSectionProps) {
                             {app.selectedProgramOrTrack}
                           </p>
                           <p className="text-[#526D5E] mt-0.5">
-                            {typeLabelMap[app.type]} · {app.state} · {app.submittedAt}
+                            {typeLabelMap[app.type] ?? app.type} · {app.state} · {app.submittedAt}
                           </p>
                         </div>
                         <button
