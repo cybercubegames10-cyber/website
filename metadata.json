@@ -1,0 +1,6 @@
+{
+  "name": "TYGN-I Making Nigeria Greater",
+  "description": "Youth empowerment platform facilitating volunteering deployments and structured mentorship programs across Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
