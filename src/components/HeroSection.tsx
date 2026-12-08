@@ -1,4 +1,5 @@
 import {ArrowRight} from 'lucide-react';
+import heroNigerianYouthImg from '../assets/images/hero_nigerian_youth_1796730892152.jpg';
 import {HERO_STATS} from '../data/programs';
 import {ResilientImage} from './ResilientImage';
 
@@ -71,7 +72,7 @@ export function HeroSection({
             <figure className="flex-1 flex flex-col rounded-2xl overflow-hidden border border-[#D8E6DE] bg-[#F2F7F4]">
               <div className="relative flex-1 min-h-[260px] lg:min-h-[380px]">
                 <ResilientImage
-                  src="/src/assets/images/hero_nigerian_youth_1796730892152.jpg"
+                  src={heroNigerianYouthImg}
                   alt="Young Nigerian volunteers and community leaders wearing green and white shirts collaborating outdoors with blueprints and saplings in Abuja"
                   fallbackTitle="TYGN-I Abuja Civic Cohort"
                   fallbackSubtitle="Youth volunteers & community mentors"

@@ -1,3 +1,8 @@
+import volunteerTechWorkshopImg from '../assets/images/volunteer_tech_workshop_1796730894667.jpg';
+import volunteerCommunityDriveImg from '../assets/images/volunteer_community_drive_1796730893091.jpg';
+import mentorAdaoraImg from '../assets/images/mentor_portrait_adaora_1796730893078.jpg';
+import mentorTundeImg from '../assets/images/mentor_portrait_tunde_1796730895505.jpg';
+
 export type SkillCategory =
   | 'All'
   | 'Digital & Tech'
@@ -269,7 +274,7 @@ export const VOLUNTEER_PROGRAMS: VolunteerProgram[] = [
     openSpots: 18,
     startDate: 'Jan 18, 2027',
     featured: true,
-    imageUrl: '/src/assets/images/volunteer_tech_workshop_1796730894667.jpg',
+    imageUrl: volunteerTechWorkshopImg,
     imageAlt: 'Nigerian youth mentor guiding teenagers on laptops inside a bright Lagos community hub',
     summary:
       'Serve alongside our Lagos tech hub team to coach secondary school youth and parish youth groups in foundational coding, spreadsheets, and safe digital work.',
@@ -292,7 +297,7 @@ export const VOLUNTEER_PROGRAMS: VolunteerProgram[] = [
     openSpots: 24,
     startDate: 'Jan 25, 2027',
     featured: true,
-    imageUrl: '/src/assets/images/volunteer_community_drive_1796730893091.jpg',
+    imageUrl: volunteerCommunityDriveImg,
     imageAlt: 'Young Nigerian volunteers wearing crisp white and green shirts organizing school textbooks for a community outreach drive',
     summary:
       'Organize textbook distributions, character-building reading clubs, and youth civic mentorship across partner schools and community fellowships.',
@@ -395,7 +400,7 @@ export const MENTOR_PROFILES: MentorProfile[] = [
     discipline: 'Tech & Digital',
     experienceYears: 11,
     cohortSeats: 4,
-    portraitUrl: '/src/assets/images/mentor_portrait_adaora_1796730893078.jpg',
+    portraitUrl: mentorAdaoraImg,
     initials: 'AN',
     bio: 'Mentors young Nigerian believers and graduates transitioning from skill bootcamps into software engineering roles marked by excellence and integrity.',
     focusAreas: ['Frontend & Systems Craft', 'Ethical Tech Leadership', 'Technical Interview Prep'],
@@ -409,7 +414,7 @@ export const MENTOR_PROFILES: MentorProfile[] = [
     discipline: 'Civic Leadership',
     experienceYears: 9,
     cohortSeats: 5,
-    portraitUrl: '/src/assets/images/mentor_portrait_tunde_1796730895505.jpg',
+    portraitUrl: mentorTundeImg,
     initials: 'TA',
     bio: 'Guides youth community leaders on servant leadership, transparent non-profit stewardship, social enterprise budgeting, and local parish outreach.',
     focusAreas: ['Servant Leadership', 'Social Enterprise Strategy', 'Transparent Stewardship'],
