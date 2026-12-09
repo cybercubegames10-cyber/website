@@ -179,16 +179,16 @@ export function ApplicationSection({preset}: ApplicationSectionProps) {
   };
 
   return (
-    <section id="apply" className="scroll-mt-20 bg-white py-16 lg:py-20">
-      <div className="max-w-[1200px] mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <section id="apply" className="scroll-mt-20 bg-white py-12 lg:py-20">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Context & Saved Submissions Toggle */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 space-y-5 sm:space-y-6">
             <div>
               <p className="text-xs font-semibold tracking-wide text-[#006B3F] mb-3">
                 Program Enrollment · Tuition-Free Christian Cohort
               </p>
-              <h2 className="font-display text-3xl lg:text-4xl font-bold text-[#0B2318] tracking-tight text-balance">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0B2318] tracking-tight text-balance">
                 Take your place in making Nigeria greater.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[#2D4A3B]">
@@ -264,12 +264,12 @@ export function ApplicationSection({preset}: ApplicationSectionProps) {
 
           {/* Right Column: Interactive Application Form or Confirmation Receipt */}
           <div className="lg:col-span-7">
-            <div className="border border-[#D8E6DE] rounded-2xl p-6 sm:p-8 bg-white">
+            <div className="border border-[#D8E6DE] rounded-2xl p-4 sm:p-8 bg-white">
               {/* Role Mode Tabs */}
               <div
                 role="tablist"
                 aria-label="Choose application pathway"
-                className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-[#F2F7F4] border border-[#D8E6DE] rounded-lg mb-7"
+                className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-[#F2F7F4] border border-[#D8E6DE] rounded-lg mb-6 sm:mb-7"
               >
                 {(
                   [
@@ -287,7 +287,7 @@ export function ApplicationSection({preset}: ApplicationSectionProps) {
                       role="tab"
                       aria-selected={active}
                       onClick={() => handleTypeSwitch(tab.id)}
-                      className={`py-2.5 px-3 text-xs font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                      className={`min-h-[40px] py-2 px-3 text-xs font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                         active
                           ? 'bg-[#006B3F] text-white'
                           : 'text-[#1F3A2C] hover:text-[#006B3F]'
@@ -370,7 +370,7 @@ export function ApplicationSection({preset}: ApplicationSectionProps) {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g. Chinedu Okafor"
-                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F]"
                       />
                       {errors.fullName && (
                         <p className="mt-1 text-xs font-medium text-red-700">
@@ -392,7 +392,7 @@ export function ApplicationSection({preset}: ApplicationSectionProps) {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="chinedu@example.com"
-                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F]"
                       />
                       {errors.email && (
                         <p className="mt-1 text-xs font-medium text-red-700">
@@ -416,7 +416,7 @@ export function ApplicationSection({preset}: ApplicationSectionProps) {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+234 803 000 0000"
-                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F]"
                       />
                       {errors.phone && (
                         <p className="mt-1 text-xs font-medium text-red-700">
@@ -436,7 +436,7 @@ export function ApplicationSection({preset}: ApplicationSectionProps) {
                         id="app-state"
                         value={stateOfResidence}
                         onChange={(e) => setStateOfResidence(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F] cursor-pointer"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F] cursor-pointer"
                       >
                         {NIGERIAN_STATES.map((st) => (
                           <option key={st} value={st}>
@@ -463,7 +463,7 @@ export function ApplicationSection({preset}: ApplicationSectionProps) {
                         id="app-track"
                         value={selectedProgramOrTrack}
                         onChange={(e) => setSelectedProgramOrTrack(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F] cursor-pointer"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F] cursor-pointer"
                       >
                         {applicationType === 'skill'
                           ? SKILL_TRACKS.map((sk) => (
@@ -498,7 +498,7 @@ export function ApplicationSection({preset}: ApplicationSectionProps) {
                         id="app-availability"
                         value={availability}
                         onChange={(e) => setAvailability(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F] cursor-pointer"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F] cursor-pointer"
                       >
                         {applicationType === 'skill' ? (
                           <>
@@ -545,7 +545,7 @@ export function ApplicationSection({preset}: ApplicationSectionProps) {
                         id="app-mentor-choice"
                         value={preferredMentor}
                         onChange={(e) => setPreferredMentor(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F] cursor-pointer"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F] cursor-pointer"
                       >
                         <option value="">Match me automatically with an available Christian mentor</option>
                         {MENTOR_PROFILES.map((mentor) => (
@@ -580,7 +580,7 @@ export function ApplicationSection({preset}: ApplicationSectionProps) {
                           ? 'Briefly describe your field experience and how you are excited to disciple and coach young Nigerians...'
                           : 'Share your relevant interests, church/community fellowship goals, or what you hope to build during the cohort...'
                       }
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F]"
+                      className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F]"
                     />
                     {errors.motivation && (
                       <p className="mt-1 text-xs font-medium text-red-700">
@@ -595,7 +595,7 @@ export function ApplicationSection({preset}: ApplicationSectionProps) {
                     </p>
                     <button
                       type="submit"
-                      className="px-6 py-3 text-sm font-semibold text-white bg-[#006B3F] hover:bg-[#008751] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006B3F]"
+                      className="w-full sm:w-auto min-h-[44px] px-6 py-3 text-sm font-semibold text-white bg-[#006B3F] hover:bg-[#008751] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006B3F]"
                     >
                       Submit Application
                     </button>

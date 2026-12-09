@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Menu, X} from 'lucide-react';
 
 interface HeaderProps {
@@ -16,9 +16,20 @@ const NAV_LINKS = [
 export function Header({onJoinClick}: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
+
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#D8E6DE]">
-      <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4 sm:gap-8">
         {/* Zone 1: Single-line brand wordmark */}
         <a
           href="#top"
@@ -66,14 +77,14 @@ export function Header({onJoinClick}: HeaderProps) {
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#D8E6DE] bg-white px-6 py-4 space-y-2">
+        <div className="md:hidden border-t border-[#D8E6DE] bg-white px-4 py-4 space-y-2 shadow-sm">
           <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2.5 px-3 text-sm font-medium text-[#1F3A2C] hover:bg-[#F2F7F4] hover:text-[#006B3F] rounded-lg transition-colors"
+                className="min-h-[44px] flex items-center px-3 text-base font-medium text-[#1F3A2C] hover:bg-[#F2F7F4] hover:text-[#006B3F] rounded-lg transition-colors"
               >
                 {item.label}
               </a>
@@ -85,7 +96,7 @@ export function Header({onJoinClick}: HeaderProps) {
               setMobileMenuOpen(false);
               onJoinClick();
             }}
-            className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#006B3F] hover:bg-[#008751] rounded-lg transition-colors cursor-pointer"
+            className="w-full min-h-[44px] py-3 px-4 text-sm font-semibold text-white bg-[#006B3F] hover:bg-[#008751] rounded-lg transition-colors cursor-pointer"
           >
             Join a Program
           </button>

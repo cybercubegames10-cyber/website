@@ -64,7 +64,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#0B2318]">
+    <div className="min-h-screen flex flex-col bg-white text-[#0B2318] overflow-x-clip">
       <Header onJoinClick={() => scrollToSection('apply')} />
       <main className="flex-1">
         <HeroSection

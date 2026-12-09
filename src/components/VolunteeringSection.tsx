@@ -62,14 +62,14 @@ export function VolunteeringSection({onApplyForProgram}: VolunteeringSectionProp
   }, [activeProgram]);
 
   return (
-    <section id="volunteering" className="scroll-mt-20 bg-white border-b border-[#D8E6DE] py-16 lg:py-20">
-      <div className="max-w-[1200px] mx-auto px-6">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+    <section id="volunteering" className="scroll-mt-20 bg-white border-b border-[#D8E6DE] py-12 lg:py-20">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-10">
           <div>
             <p className="text-xs font-semibold tracking-wide text-[#006B3F] mb-3">
               Faith in Action · Q1 2027 Volunteering Deployments
             </p>
-            <h2 className="font-display text-3xl lg:text-4xl font-bold text-[#0B2318] tracking-tight text-balance">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0B2318] tracking-tight text-balance">
               Active field and virtual volunteer tracks.
             </h2>
           </div>
@@ -96,7 +96,7 @@ export function VolunteeringSection({onApplyForProgram}: VolunteeringSectionProp
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setSelectedCategory(category)}
-                  className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`min-h-[40px] px-3 sm:px-3.5 py-2 text-xs font-semibold rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
                       ? 'bg-[#006B3F] text-white shadow-xs'
                       : 'text-[#1F3A2C] hover:text-[#006B3F] hover:bg-white/60'
@@ -120,7 +120,7 @@ export function VolunteeringSection({onApplyForProgram}: VolunteeringSectionProp
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search role or city..."
                 aria-label="Search volunteer roles"
-                className="w-full sm:w-56 pl-9 pr-3 py-2.5 text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] placeholder:text-[#789284] focus:outline-none focus:border-[#006B3F]"
+                className="w-full sm:w-56 min-h-[44px] pl-9 pr-3 py-2.5 text-base sm:text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] placeholder:text-[#789284] focus:outline-none focus:border-[#006B3F]"
               />
             </div>
 
@@ -128,7 +128,7 @@ export function VolunteeringSection({onApplyForProgram}: VolunteeringSectionProp
               value={selectedState}
               onChange={(e) => setSelectedState(e.target.value)}
               aria-label="Filter by state"
-              className="px-3.5 py-2.5 text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F] cursor-pointer"
+              className="min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#D8E6DE] rounded-lg text-[#0B2318] focus:outline-none focus:border-[#006B3F] cursor-pointer"
             >
               {STATES.map((stateName) => (
                 <option key={stateName} value={stateName}>
@@ -180,7 +180,7 @@ export function VolunteeringSection({onApplyForProgram}: VolunteeringSectionProp
                     </div>
                   )}
 
-                  <div className="p-6">
+                  <div className="p-5 sm:p-6">
                     {/* Unboxed inline metadata */}
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#006B3F] mb-2.5">
                       <span>{program.category}</span>
@@ -202,7 +202,7 @@ export function VolunteeringSection({onApplyForProgram}: VolunteeringSectionProp
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 pt-4 border-t border-[#EBF2EE] flex flex-col gap-4">
+                <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-4 border-t border-[#EBF2EE] flex flex-col gap-4">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#526D5E] tabular-nums">
                     <span className="font-medium text-[#0B2318]">{program.location}</span>
                     <span aria-hidden="true">·</span>
@@ -211,18 +211,18 @@ export function VolunteeringSection({onApplyForProgram}: VolunteeringSectionProp
                     <span>Starts {program.startDate}</span>
                   </div>
 
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => setActiveProgram(program)}
-                      className="text-xs font-semibold text-[#0B2318] hover:text-[#006B3F] underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                      className="min-h-[42px] py-2 text-xs font-semibold text-[#0B2318] hover:text-[#006B3F] underline underline-offset-4 cursor-pointer whitespace-nowrap"
                     >
                       Role Details
                     </button>
                     <button
                       type="button"
                       onClick={() => onApplyForProgram(program)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#006B3F] hover:bg-[#008751] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="min-h-[42px] inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#006B3F] hover:bg-[#008751] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <span>Apply Now</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

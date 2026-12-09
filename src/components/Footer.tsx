@@ -1,8 +1,8 @@
 export function Footer() {
   return (
     <footer className="bg-[#053B24] text-white border-t border-white/10">
-      <div className="max-w-[1200px] mx-auto px-6 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 sm:py-14">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-12 border-b border-white/15">
           <div className="md:col-span-5">
             <p className="font-display text-xl font-bold tracking-tight text-white">
               TYGN-I — Making Nigeria Greater

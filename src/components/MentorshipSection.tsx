@@ -36,61 +36,61 @@ export function MentorshipSection({
   }, [selectedDiscipline]);
 
   return (
-    <section id="mentorship" className="scroll-mt-20 bg-[#053B24] text-white py-16 lg:py-20">
-      <div className="max-w-[1200px] mx-auto px-6">
+    <section id="mentorship" className="scroll-mt-20 bg-[#053B24] text-white py-12 lg:py-20">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* Header & Role Toggle */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-white/15">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 pb-10 sm:pb-12 border-b border-white/15">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-wide text-[#9FE0BE] mb-3">
               Christian Mentorship &amp; Discipleship · 16-Week Cohort
             </p>
-            <h2 className="font-display text-3xl lg:text-4xl font-bold text-white tracking-tight text-balance">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight text-balance">
               1-on-1 guidance from faith-driven Nigerian leaders.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#D8EFE2]">
+            <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-[#D8EFE2]">
               We pair young Nigerians with vetted Christian professionals across
               software engineering, clean energy trades, civic leadership, and
               community health for prayerful, practical 16-week mentorship.
             </p>
           </div>
 
-          <div className="flex flex-col items-start lg:items-end gap-3 shrink-0">
+          <div className="flex flex-col items-stretch sm:items-start lg:items-end gap-3 w-full lg:w-auto shrink-0">
             <div
               role="tablist"
               aria-label="View mentorship program as mentee or mentor"
-              className="inline-flex items-center p-1 bg-white/10 border border-white/20 rounded-lg"
+              className="grid grid-cols-2 w-full sm:w-auto sm:inline-flex items-center p-1 bg-white/10 border border-white/20 rounded-lg"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={audienceMode === 'mentee'}
                 onClick={() => setAudienceMode('mentee')}
-                className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`min-h-[40px] px-3 sm:px-4 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap text-center cursor-pointer ${
                   audienceMode === 'mentee'
                     ? 'bg-white text-[#053B24]'
                     : 'text-white/85 hover:text-white'
                 }`}
               >
-                For Mentees (Ages 16–30)
+                Mentees (16–30)
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={audienceMode === 'mentor'}
                 onClick={() => setAudienceMode('mentor')}
-                className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`min-h-[40px] px-3 sm:px-4 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap text-center cursor-pointer ${
                   audienceMode === 'mentor'
                     ? 'bg-white text-[#053B24]'
                     : 'text-white/85 hover:text-white'
                 }`}
               >
-                For Mentors (5+ Yrs Exp)
+                Mentors (5+ Yrs)
               </button>
             </div>
             <button
               type="button"
               onClick={() => onSelectMentorRole(audienceMode)}
-              className="text-xs font-semibold text-[#9FE0BE] hover:text-white underline underline-offset-4 cursor-pointer"
+              className="min-h-[40px] inline-flex items-center text-xs font-semibold text-[#9FE0BE] hover:text-white underline underline-offset-4 cursor-pointer self-start lg:self-end"
             >
               {audienceMode === 'mentee'
                 ? 'Enroll in the next Mentee Cohort →'
@@ -148,7 +148,7 @@ export function MentorshipSection({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedDiscipline(discipline)}
-                    className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`min-h-[40px] px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
                         ? 'bg-white text-[#053B24]'
                         : 'text-white/85 hover:text-white'
@@ -161,13 +161,13 @@ export function MentorshipSection({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {visibleMentors.map((mentor) => (
               <article
                 key={mentor.id}
-                className="bg-white text-[#0B2318] rounded-xl p-6 flex flex-col sm:flex-row gap-6 items-start"
+                className="bg-white text-[#0B2318] rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start"
               >
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden shrink-0 border border-[#D8E6DE] bg-[#F2F7F4]">
+                <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-xl overflow-hidden shrink-0 border border-[#D8E6DE] bg-[#F2F7F4]">
                   {mentor.portraitUrl ? (
                     <ResilientImage
                       src={mentor.portraitUrl}
@@ -218,7 +218,7 @@ export function MentorshipSection({
                     <button
                       type="button"
                       onClick={() => onSelectMentor(mentor)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#006B3F] hover:text-[#053B24] cursor-pointer"
+                      className="min-h-[40px] inline-flex items-center gap-1.5 text-xs font-semibold text-[#006B3F] hover:text-[#053B24] cursor-pointer"
                     >
                       <span>Request Mentorship Match</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
